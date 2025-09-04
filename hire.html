@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hire — ZBRN</title>
+  <meta name="description" content="Vivid web designer portfolio"/>
+  <style>
+    :root{
+      --bg:#16181d; --ink:#f7f8fb; --muted:#b7bccb;
+      --glass:rgba(255,255,255,.06); --stroke:rgba(255,255,255,.12);
+      --accent:#00e5ff; --radius:18px; --maxw:1200px;
+    }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif; color:var(--ink); background:var(--bg); overflow-x:hidden; -webkit-font-smoothing:antialiased;}
+
+    #bg{position:fixed; inset:0; z-index:-2; width:100%; height:100%;}
+    .vignette{position:fixed; inset:-10vmax; z-index:-1; pointer-events:none;
+      background:
+        radial-gradient(60vmax 60vmax at 50% 20%, rgba(22,24,29,0) 0%, rgba(22,24,29,.40) 60%, rgba(22,24,29,.70) 100%),
+        linear-gradient(to bottom, rgba(22,24,29,.25), rgba(22,24,29,.55));
+      mix-blend-mode:multiply;
+    }
+
+    nav{position:sticky; top:0; z-index:10; backdrop-filter:saturate(140%) blur(10px);
+      background:linear-gradient(to bottom, rgba(22,24,29,.75), rgba(22,24,29,.35));
+      border-bottom:1px solid var(--stroke);}
+    .nav-inner{max-width:var(--maxw); margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:14px 20px;}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.2px;}
+    .logo{width:34px; height:34px; border-radius:10px; background:conic-gradient(from 0deg, var(--accent), #9b7dff, #ff4dff, #ff6b4d, #ffe74d, #7cff4d, #00ffa3, var(--accent)); box-shadow:0 0 24px rgba(0,229,255,.35) inset, 0 0 24px rgba(0,229,255,.25);}
+    .nav-links{display:flex; gap:14px; align-items:center;}
+    .nav-links a{padding:10px 14px; border-radius:12px; text-decoration:none; color:var(--ink); font-weight:600; border:1px solid transparent;}
+    .nav-links a:hover{background:var(--glass); border-color:var(--stroke);}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:14px; text-decoration:none; color:#06110a; font-weight:800; letter-spacing:.2px; background:linear-gradient(135deg, var(--accent), #9b7dff); border:0; box-shadow:0 10px 35px rgba(0,229,255,.25);}
+    .btn svg{flex:0 0 auto;}
+
+    main{max-width:var(--maxw); margin:0 auto; padding:24px;}
+    .section-title{font-size:28px; font-weight:800; margin:0 0 14px}
+    .muted{color:var(--muted)}
+    footer{margin:8vmin 0 4vmin; color:var(--muted); text-align:center}
+
+    @media (max-width: 640px){ .nav-links{display:none} }
+  
+    /* === Nav alignment fixes === */
+    .brand{display:flex; align-items:center;}
+    .brand a{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; font-weight:800; line-height:1;}
+    .logo{flex:0 0 auto;}
+    .nav-links a{display:inline-flex; align-items:center; line-height:1;}
+</style>
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">
+  <a href="index.html" style="display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit; font-weight:800;">
+    <div class="logo"></div>
+    ZBRN — Web Designer
+  </a>
+</div>
+      <div class="nav-links">
+        <a href="work.html">Work</a>
+        <a href="services.html">Services</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a class="btn" href="hire.html" title="Hire me">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="#06110a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Hire me
+        </a>
+      </div>
+    </div>
+  </nav>
+  <main>
+
+    <h1 class="section-title" style="font-size:40px; background:linear-gradient(90deg,#fff,#ffe74d,#ff4dff,#00e5ff); -webkit-background-clip:text; color:transparent;">Hire me</h1>
+    <div class="steps" style="display:grid; gap:14px">
+      <div class="card" style="border:1px solid var(--stroke); border-radius:16px; background:rgba(255,255,255,.04); padding:18px"><strong>Step 1 — Goal</strong><p class="muted">What do you want to achieve?</p></div>
+      <div class="card" style="border:1px solid var(--stroke); border-radius:16px; background:rgba(255,255,255,.04); padding:18px"><strong>Step 2 — Scope</strong><p class="muted">Pages, features, deadline.</p></div>
+      <div class="card" style="border:1px solid var(--stroke); border-radius:16px; background:rgba(255,255,255,.04); padding:18px"><strong>Step 3 — Budget</strong><p class="muted">Pick a range; I’ll fit the plan.</p></div>
+    </div>
+    <form onsubmit="event.preventDefault(); window.location='mailto:hello@example.com?subject=' + encodeURIComponent('Hire: project brief') + '&body=' + encodeURIComponent('Goal: '+this.goal.value+'%0AScope: '+this.scope.value+'%0ABudget: '+this.budget.value+'%0AContact: '+this.contact.value)" style="display:grid; gap:12px; margin-top:16px; max-width:700px">
+      <input name="goal" placeholder="Goal (e.g., launch a landing)" required style="padding:12px 14px; border-radius:12px; border:1px solid var(--stroke); background:rgba(255,255,255,.05); color:var(--ink); font:inherit">
+      <textarea name="scope" placeholder="Scope & deadline" style="min-height:120px; padding:12px 14px; border-radius:12px; border:1px solid var(--stroke); background:rgba(255,255,255,.05); color:var(--ink); font:inherit"></textarea>
+      <select name="budget" required style="padding:12px 14px; border-radius:12px; border:1px solid var(--stroke); background:rgba(255,255,255,.05); color:var(--ink); font:inherit">
+        <option value="" disabled selected>Budget range</option>
+        <option>CHF 800–1,200</option>
+        <option>CHF 1,200–2,500</option>
+        <option>CHF 2,500–5,000</option>
+        <option>CHF 5,000+</option>
+      </select>
+      <input name="contact" placeholder="Your email or Telegram" required style="padding:12px 14px; border-radius:12px; border:1px solid var(--stroke); background:rgba(255,255,255,.05); color:var(--ink); font:inherit">
+      <button class="btn" type="submit">Send brief</button>
+    </form>
+
+  </main>
+  <footer>© 2025 ZBRN. Built with love for vivid color and smooth motion.</footer>
+
+  <script>
+  // === Constellation background on all pages ===
+  (function(){
+    const canvas = document.getElementById('bg');
+    const ctx = canvas.getContext('2d');
+    let W=0,H=0;
+    const DPR = Math.min(window.devicePixelRatio||1,2);
+    const pointer = { x: innerWidth/2, y: innerHeight/2, active:false };
+    function hue(t){ return 'hsl(' + (t%360) + ' 90% 60%)'; }
+    const COUNT = 200, MAX_SPEED = 0.6, LINK_DIST = 140, MOUSE_RADIUS = 150, MOUSE_FORCE = 0.04;
+    const nodes = [];
+
+    function resize(){ W = canvas.width = Math.floor(innerWidth*DPR); H = canvas.height = Math.floor(innerHeight*DPR);
+      canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px'; ctx.setTransform(DPR,0,0,DPR,0,0); }
+    function rand(a,b){ return Math.random()*(b-a)+a; }
+    function spawn(){ nodes.length=0; for(let i=0;i<COUNT;i++){ nodes.push({ x:rand(0,innerWidth), y:rand(0,innerHeight), vx:rand(-MAX_SPEED,MAX_SPEED), vy:rand(-MAX_SPEED,MAX_SPEED), r:rand(1.2,2.6), seed:Math.random()*360 }); } }
+
+    function step(t){
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+      const g = ctx.createRadialGradient(innerWidth*0.5, innerHeight*0.35, 0, innerWidth*0.5, innerHeight*0.5, Math.hypot(innerWidth,innerHeight)*0.6);
+      g.addColorStop(0,'rgba(255,255,255,0.03)'); g.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,innerWidth,innerHeight);
+      for(const n of nodes){
+        if(pointer.active){ const dx=pointer.x-n.x, dy=pointer.y-n.y, d=Math.hypot(dx,dy); if(d<MOUSE_RADIUS){ const f=(1-d/MOUSE_RADIUS)*MOUSE_FORCE; n.vx+=dx*f; n.vy+=dy*f; } }
+        const wob = Math.sin((t*0.0015)+n.seed)*0.05; n.vx+=wob*0.02; n.vy-=wob*0.02;
+        const sp = Math.hypot(n.vx,n.vy); if(sp>MAX_SPEED){ n.vx=n.vx/sp*MAX_SPEED; n.vy=n.vy/sp*MAX_SPEED; }
+        n.x+=n.vx; n.y+=n.vy;
+        if(n.x<-2)n.x=innerWidth+2; else if(n.x>innerWidth+2)n.x=-2;
+        if(n.y<-2)n.y=innerHeight+2; else if(n.y>innerHeight+2)n.y=-2;
+      }
+      ctx.globalCompositeOperation='lighter';
+      for(let i=0;i<nodes.length;i++){ const a=nodes[i];
+        for(let j=i+1;j<nodes.length;j++){ const b=nodes[j]; const dx=a.x-b.x, dy=a.y-b.y, d2=dx*dx+dy*dy;
+          if(d2<LINK_DIST*LINK_DIST){ const d=Math.sqrt(d2), alpha=1-d/LINK_DIST; ctx.strokeStyle=hue((a.seed*360 + t*0.05)%360); ctx.globalAlpha=Math.min(0.9,alpha*0.9); ctx.lineWidth=Math.max(0.3,alpha*1.8); ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); }
+        }
+      }
+      ctx.globalAlpha=1;
+      for(const n of nodes){ ctx.fillStyle=hue((n.seed*360 + t*0.05 + 30)%360); ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,Math.PI*2); ctx.fill(); }
+      ctx.globalCompositeOperation='source-over';
+      requestAnimationFrame(step);
+    }
+    function move(e){ pointer.active=true; pointer.x=(e.touches&&e.touches[0]? e.touches[0].clientX: e.clientX); pointer.y=(e.touches&&e.touches[0]? e.touches[0].clientY: e.clientY); }
+    addEventListener('mousemove',move,{passive:true}); addEventListener('touchmove',move,{passive:true}); addEventListener('touchstart',move,{passive:true});
+    addEventListener('resize',()=>{ resize(); spawn(); });
+    resize(); spawn(); requestAnimationFrame(step);
+  })();
+
+  </script>
+</body>
+</html>
